@@ -1,0 +1,32 @@
+COURSES = [
+    ("Fondamenti di matematica", 9, 1, "comune"),
+    ("Elementi di calcolo delle probabilità e statistica", 6, 1, "comune"),
+    ("Introduzione alla programmazione", 9, 1, "comune"),
+    ("Inglese", 3, 1, "comune"),
+    ("Complementi di programmazione", 9, 1, "comune"),
+    ("Fondamenti di algebra e geometria", 9, 1, "comune"),
+    ("Fisica", 12, 1, "comune"),
+
+    ("Progettazione del software", 9, 2, "comune"),
+    ("Programmazione matematica", 9, 2, "comune"),
+    ("Sistemi dinamici", 9, 2, "comune"),
+    ("Fondamenti di comunicazione e internet", 9, 2, "comune"),
+    ("Sistemi di calcolo", 9, 2, "comune"),
+    ("Sistemi di controllo", 9, 2, "comune"),
+    ("Algoritmi e strutture dati", 9, 2, "comune"),
+
+    ("Economia e organizzazione aziendale", 9, 3, "informatica"),
+    ("Sistemi operativi e reti di calcolatori", 9, 3, "informatica"),
+    ("Fondamenti teorici dell'informatica", 9, 3, "informatica"),
+    ("Esame a scelta", 12, 3, "informatica"),
+    ("Elettronica", 6, 3, "informatica"),
+    ("Prova finale", 3, 3, "informatica"),
+
+    ("Economia e organizzazione aziendale", 9, 3, "automatica"),
+    ("Modellistica e simulazione", 9, 3, "automatica"),
+    ("Automazione", 9, 3, "automatica"),
+    ("Esame a scelta", 12, 3, "automatica"),
+    ("Elettronica", 6, 3, "automatica"),
+    ("Laboratorio di automatica", 6, 3, "automatica"),
+    ("Prova finale", 3, 3, "automatica"),
+]
