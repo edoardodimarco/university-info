@@ -1,4 +1,5 @@
 import sqlite3
+import os
 
 from data.courses import COURSES
 
@@ -6,23 +7,26 @@ DATABASE_PATH = "database/university.db"
 
 
 def create_database():
-    connection = sqlite3.connect(DATABASE_PATH)
+    if os.path.exists(DATABASE_PATH):
+        os.remove(DATABASE_PATH)
 
+    connection = sqlite3.connect(DATABASE_PATH)
     cursor = connection.cursor()
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS courses (
+        CREATE TABLE courses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             cfu INTEGER NOT NULL,
             year INTEGER NOT NULL,
+            semester INTEGER NOT NULL,
             track TEXT NOT NULL
         )
     """)
 
     cursor.executemany("""
-        INSERT INTO courses (name, cfu, year, track)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO courses (name, cfu, year, semester, track)
+        VALUES (?, ?, ?, ?, ?)
     """, COURSES)
 
     connection.commit()
