@@ -36,16 +36,28 @@ def get_courses_by_year(year):
     cursor.execute("""
         SELECT
             c.id,
-            c.code,
             c.name,
             c.cfu,
             c.year,
             c.semester,
-            c.ssd,
-            c.language
+            t.name
         FROM courses c
+        LEFT JOIN course_tracks ct
+            ON c.id = ct.course_id
+        LEFT JOIN tracks t
+            ON ct.track_id = t.id
         WHERE c.year = ?
-        ORDER BY c.semester, c.name
+          AND c.type IN ('mandatory', 'final')
+        ORDER BY
+            c.year,
+            CASE
+                WHEN t.name = 'comune' THEN 1
+                WHEN t.name = 'automatica' THEN 2
+                WHEN t.name = 'informatica' THEN 3
+                ELSE 4
+            END,
+            c.semester,
+            c.name
     """, (year,))
 
     courses = cursor.fetchall()
@@ -315,6 +327,32 @@ def display_all_courses(courses):
 
         print(f"- {name}")
 
+def display_courses_by_year(courses, year):
+    if not courses:
+        print("Nessun insegnamento trovato.")
+        return
+
+    print(f"\n=== CORSI DEL {year}° ANNO ===")
+
+    current_track = None
+    current_semester = None
+
+    for course_id, name, cfu, course_year, semester, track in courses:
+
+        if track != current_track:
+            current_track = track
+            current_semester = None
+
+            if track == "comune":
+                print("\n### COMUNE ###")
+            else:
+                print(f"\n### {track.upper()} ###")
+
+        if semester != current_semester:
+            current_semester = semester
+            print(f"\n{semester}° semestre")
+
+        print(f"- {name} | {cfu} CFU")
 
 def main():
     while True:
@@ -350,8 +388,14 @@ def main():
         elif choice == "5":
             try:
                 year = int(input("Anno da cercare: "))
+
+                if year not in [1, 2, 3]:
+                    print("Inserisci un anno compreso tra 1 e 3.")
+                    continue
+
                 courses = get_courses_by_year(year)
-                display_courses(courses)
+                display_courses_by_year(courses, year)
+
             except ValueError:
                 print("Inserisci un numero valido.")
 
