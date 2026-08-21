@@ -11,24 +11,15 @@ def search_courses(search_term):
     cursor.execute("""
         SELECT DISTINCT
             c.id,
+            c.number,
             c.code,
             c.name,
             c.cfu,
             c.year,
             c.semester,
             c.ssd,
-            c.language,
-            ei.exam_format,
-            ei.written_exam,
-            ei.oral_exam,
-            ei.project,
-            ei.exemptions,
-            ei.mandatory_attendance,
-            ei.notes,
-            ei.last_updated
+            c.language
         FROM courses c
-        LEFT JOIN exam_info ei
-            ON c.id = ei.course_id
         WHERE c.name LIKE ?
         ORDER BY c.year, c.semester, c.name
     """, (f"%{search_term}%",))
@@ -185,21 +176,14 @@ def display_courses(courses):
     for course in courses:
         (
             course_id,
+            number,
             code,
             name,
             cfu,
             year,
             semester,
             ssd,
-            language,
-            exam_format,
-            written_exam,
-            oral_exam,
-            project,
-            exemptions,
-            mandatory_attendance,
-            notes,
-            last_updated
+            language
         ) = course
 
         professors = get_professors(course_id)
@@ -208,6 +192,7 @@ def display_courses(courses):
 
         print()
         print(f"{name}")
+        print(f"Numero: {number}")
         print(f"Codice: {code}")
         print(
             f"{cfu} CFU | "
@@ -268,7 +253,7 @@ def display_optional_courses(courses, title):
 
     print(f"\n=== {title} ===")
 
-    for course_id, name, year, semester, track in courses:
+    for course_id, number, name, year, semester, track in courses:
 
         if track != current_track:
             current_track = track
@@ -277,7 +262,7 @@ def display_optional_courses(courses, title):
                 print(f"\n--- {track.upper()} ---")
 
         print(
-            f"- {name} | "
+            f"- {number} | {name} | "
             f"{year}° anno | "
             f"{semester}° semestre"
         )
@@ -289,6 +274,7 @@ def get_all_courses():
     cursor.execute("""
         SELECT
             c.id,
+            c.number,
             c.name,
             c.year,
             c.semester,
@@ -301,9 +287,14 @@ def get_all_courses():
         WHERE c.type IN ('mandatory', 'final')
         ORDER BY
             c.year,
-            t.name,
+            CASE
+                WHEN c.year < 3 THEN 1
+                WHEN t.name = 'informatica' THEN 2
+                WHEN t.name = 'automatica' THEN 3
+                ELSE 4
+            END,
             c.semester,
-            c.name
+            c.number
     """)
 
     courses = cursor.fetchall()
@@ -319,6 +310,7 @@ def get_elective_courses():
     cursor.execute("""
         SELECT
             c.id,
+            c.number,
             c.name,
             c.year,
             c.semester,
@@ -330,9 +322,7 @@ def get_elective_courses():
             ON ct.track_id = t.id
         WHERE c.type = 'elective'
         ORDER BY
-            t.name,
-            c.semester,
-            c.name
+            c.number
     """)
 
     courses = cursor.fetchall()
@@ -348,6 +338,7 @@ def get_laboratory_courses():
     cursor.execute("""
         SELECT
             c.id,
+            c.number,
             c.name,
             c.year,
             c.semester,
@@ -360,8 +351,7 @@ def get_laboratory_courses():
         WHERE c.type = 'laboratory'
         ORDER BY
             t.name,
-            c.semester,
-            c.name
+            c.number
     """)
 
     courses = cursor.fetchall()
@@ -375,44 +365,55 @@ def display_all_courses(courses):
         print("Nessun insegnamento trovato.")
         return
 
-    current_year = None
-    current_track = None
-    current_semester = None
-
     print("\n=== ELENCO INSEGNAMENTI ===")
 
-    for course_id, name, year, semester, track in courses:
+    # Primo e secondo anno
+    for year in [1, 2]:
 
-        # Primo e secondo anno: tutti i corsi sono comuni
-        if year < 3:
-            display_track = None
-        else:
-            display_track = track
+        year_courses = [
+            course for course in courses
+            if course[3] == year
+        ]
 
-        # Cambio anno
-        if year != current_year:
-            current_year = year
-            current_track = None
-            current_semester = None
+        if not year_courses:
+            continue
 
-            print(f"\n--- {year}° ANNO ---")
+        print(f"\n--- {year}° ANNO ---")
 
-        # Cambio percorso nel terzo anno
-        if year == 3 and display_track != current_track:
-            current_track = display_track
-            current_semester = None
+        current_semester = None
 
-            if display_track == "informatica":
-                print("\n### INFORMATICA ###")
-            elif display_track == "automatica":
-                print("\n### AUTOMATICA ###")
+        for course_id, number, name, course_year, semester, track in year_courses:
 
-        # Cambio semestre
-        if semester != current_semester:
-            current_semester = semester
-            print(f"\n{semester}° semestre")
+            if semester != current_semester:
+                current_semester = semester
+                print(f"\n{semester}° semestre")
 
-        print(f"- {name}")
+            print(f"- {number} | {name.upper()}")
+
+    # Terzo anno
+    print("\n--- 3° ANNO ---")
+
+    for track_name in ["informatica", "automatica"]:
+
+        track_courses = [
+            course for course in courses
+            if course[3] == 3 and course[5] == track_name
+        ]
+
+        if not track_courses:
+            continue
+
+        print(f"\n### {track_name.upper()} ###")
+
+        current_semester = None
+
+        for course_id, number, name, year, semester, track in track_courses:
+
+            if semester != current_semester:
+                current_semester = semester
+                print(f"\n{semester}° semestre")
+
+            print(f"- {number} | {name.upper()}")
 
 def display_courses_by_year(courses, year):
     if not courses:
@@ -441,6 +442,31 @@ def display_courses_by_year(courses, year):
 
         print(f"- {name} | {cfu} CFU")
 
+def search_course_by_number(number):
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT DISTINCT
+            c.id,
+            c.number,
+            c.code,
+            c.name,
+            c.cfu,
+            c.year,
+            c.semester,
+            c.ssd,
+            c.language
+        FROM courses c
+        WHERE c.number = ?
+    """, (number,))
+
+    courses = cursor.fetchall()
+
+    connection.close()
+
+    return courses
+
 def main():
     while True:
         print("\n=== UNIVERSITY INFO ===")
@@ -467,9 +493,13 @@ def main():
             display_optional_courses(courses, "LABORATORI A SCELTA")
 
         elif choice == "4":
-            search_term = input("Cerca insegnamento: ")
+            search_term = input("Cerca insegnamento o numero: ").strip()
 
-            courses = search_courses(search_term)
+            if search_term.isdigit():
+                courses = search_course_by_number(int(search_term))
+            else:
+                courses = search_courses(search_term)
+
             display_courses(courses)
 
         elif choice == "5":

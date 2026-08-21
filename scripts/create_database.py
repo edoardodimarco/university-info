@@ -29,6 +29,7 @@ def create_database():
     cursor.execute("""
         CREATE TABLE courses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            number INTEGER NOT NULL UNIQUE,
             code TEXT NOT NULL UNIQUE,
             name TEXT NOT NULL,
             cfu INTEGER NOT NULL,
@@ -98,11 +99,12 @@ def create_database():
     cursor.executemany(
         """
         INSERT INTO courses
-        (code, name, cfu, year, semester, ssd, language, type)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        (number, code, name, cfu, year, semester, ssd, language, type)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         [
             (
+                course["number"],
                 course["code"],
                 course["name"],
                 course["cfu"],

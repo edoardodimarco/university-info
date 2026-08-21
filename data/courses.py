@@ -1,6 +1,7 @@
 COURSES = [
     # Primo anno - comune
     {
+        "number": 11,
         "code": "10629103",
         "name": "FONDAMENTI DI MATEMATICA",
         "cfu": 9,
@@ -11,6 +12,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 12,
         "code": "10626837",
         "name": "ELEMENTI DI CALCOLO DELLE PROBABILITA' E STATISTICA",
         "cfu": 6,
@@ -21,6 +23,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 13,
         "code": "10626838",
         "name": "INTRODUZIONE ALLA PROGRAMMAZIONE",
         "cfu": 9,
@@ -31,6 +34,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 14,
         "code": "AAF1101",
         "name": "LINGUA INGLESE",
         "cfu": 3,
@@ -41,6 +45,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 15,
         "code": "10626896",
         "name": "COMPLEMENTI DI PROGRAMMAZIONE",
         "cfu": 9,
@@ -51,6 +56,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 16,
         "code": "10627545",
         "name": "FONDAMENTI DI ALGEBRA E GEOMETRIA",
         "cfu": 9,
@@ -61,6 +67,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 17,
         "code": "10631477",
         "name": "FISICA",
         "cfu": 12,
@@ -73,6 +80,7 @@ COURSES = [
 
     # Secondo anno - comune
     {
+        "number": 21,
         "code": "10629323",
         "name": "PROGETTAZIONE DEL SOFTWARE",
         "cfu": 9,
@@ -83,6 +91,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 22,
         "code": "10628486",
         "name": "PROGRAMMAZIONE MATEMATICA",
         "cfu": 9,
@@ -93,6 +102,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 23,
         "code": "10626898",
         "name": "SISTEMI DINAMICI",
         "cfu": 9,
@@ -103,6 +113,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 24,
         "code": "10627847",
         "name": "FONDAMENTI DI COMUNICAZIONI E INTERNET",
         "cfu": 9,
@@ -113,6 +124,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 25,
         "code": "10628664",
         "name": "SISTEMI DI CALCOLO",
         "cfu": 9,
@@ -123,6 +135,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 26,
         "code": "10627574",
         "name": "SISTEMI DI CONTROLLO",
         "cfu": 9,
@@ -133,6 +146,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 27,
         "code": "10629911",
         "name": "ALGORITMI E STRUTTURE DATI",
         "cfu": 9,
@@ -145,6 +159,7 @@ COURSES = [
 
     # Terzo anno - Informatica
     {
+        "number": 31,
         "code": "10627661",
         "name": "ECONOMIA E ORGANIZZAZIONE AZIENDALE",
         "cfu": 9,
@@ -155,6 +170,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 32,
         "code": "10626635",
         "name": "SISTEMI OPERATIVI E RETI DI CALCOLATORI",
         "cfu": 9,
@@ -165,6 +181,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 33,
         "code": "10629910",
         "name": "FONDAMENTI TEORICI DELL'INFORMATICA",
         "cfu": 9,
@@ -175,6 +192,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 34,
         "code": "10629170",
         "name": "ELETTRONICA",
         "cfu": 6,
@@ -185,6 +203,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 35,
         "code": "AAF1001",
         "name": "PROVA FINALE",
         "cfu": 3,
@@ -197,6 +216,7 @@ COURSES = [
 
     # Terzo anno - Automatica
     {
+        "number": 41,
         "code": "10626152",
         "name": "MODELLISTICA E SIMULAZIONE",
         "cfu": 9,
@@ -207,6 +227,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 42,
         "code": "10628590",
         "name": "AUTOMAZIONE",
         "cfu": 9,
@@ -217,6 +238,7 @@ COURSES = [
         "type": "mandatory",
     },
     {
+        "number": 43,
         "code": "AAF1522",
         "name": "LABORATORIO DI AUTOMATICA",
         "cfu": 6,
@@ -229,6 +251,7 @@ COURSES = [
 
     # Esami a scelta - Informatica
     {
+        "number": 51,
         "code": "10627561",
         "name": "ARCHITETTURE DEI CALCOLATORI",
         "cfu": 6,
@@ -239,6 +262,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 52,
         "code": "10629039",
         "name": "FONDAMENTI DI INTELLIGENZA ARTIFICIALE",
         "cfu": 6,
@@ -249,6 +273,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 53,
         "code": "10628768",
         "name": "SICUREZZA",
         "cfu": 6,
@@ -259,6 +284,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 54,
         "code": "10628769",
         "name": "COMPLEMENTI DI SISTEMI OPERATIVI",
         "cfu": 6,
@@ -269,6 +295,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 55,
         "code": "10626035",
         "name": "BASI DI DATI",
         "cfu": 6,
@@ -279,6 +306,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 56,
         "code": "10627360",
         "name": "TECNOLOGIE E SISTEMI WEB",
         "cfu": 6,
@@ -289,6 +317,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 57,
         "code": "10628219",
         "name": "INFORMATICA TEORICA",
         "cfu": 6,
@@ -299,6 +328,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 58,
         "code": "10631522",
         "name": "SISTEMI OPERATIVI",
         "cfu": 6,
@@ -311,6 +341,7 @@ COURSES = [
 
     # Esami a scelta - Automatica
     {
+        "number": 61,
         "code": "10627194",
         "name": "APPLICAZIONI DELL'AUTOMATICA",
         "cfu": 6,
@@ -321,6 +352,7 @@ COURSES = [
         "type": "elective",
     },
     {
+        "number": 62,
         "code": "10627935",
         "name": "CALCOLO NUMERICO",
         "cfu": 6,
@@ -333,6 +365,7 @@ COURSES = [
 
     # Attività di laboratorio a scelta
     {
+        "number": 71,
         "code": "AAF1044",
         "name": "TIROCINIO",
         "cfu": 6,
@@ -343,6 +376,7 @@ COURSES = [
         "type": "laboratory",
     },
     {
+        "number": 72,
         "code": "AAF2270",
         "name": "LABORATORIO DI INGEGNERIA INFORMATICA",
         "cfu": 6,
@@ -355,6 +389,7 @@ COURSES = [
 
     # Presente nella lista docenti ma non nel catalogo del corso di studi
     {
+        "number": 81,
         "code": "10607113",
         "name": "TECNOLOGIE PER L'ELABORAZIONE DEI DATI GIURIDICI",
         "cfu": 6,
