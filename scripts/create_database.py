@@ -5,6 +5,7 @@ from data.courses import COURSES
 from data.professors import PROFESSORS
 from data.course_professors import COURSE_PROFESSORS
 from data.course_tracks import COURSE_TRACKS
+from data.exam_info import EXAM_INFO
 
 DATABASE_PATH = "database/university.db"
 
@@ -36,6 +37,22 @@ def create_database():
             ssd TEXT,
             language TEXT NOT NULL,
             type TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE exam_info (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            course_id INTEGER NOT NULL UNIQUE,
+            exam_format TEXT,
+            written_exam INTEGER NOT NULL DEFAULT 0,
+            oral_exam INTEGER NOT NULL DEFAULT 0,
+            project INTEGER NOT NULL DEFAULT 0,
+            exemptions INTEGER NOT NULL DEFAULT 0,
+            mandatory_attendance INTEGER NOT NULL DEFAULT 0,
+            notes TEXT,
+            last_updated TEXT,
+            FOREIGN KEY (course_id) REFERENCES courses(id)
         )
     """)
 
@@ -184,6 +201,50 @@ def create_database():
                 """,
                 (course_id, track_id),
             )
+
+    # Informazioni sugli esami
+    for course_code, info in EXAM_INFO.items():
+
+        cursor.execute(
+            "SELECT id FROM courses WHERE code = ?",
+            (course_code,),
+        )
+
+        course = cursor.fetchone()
+
+        if course is None:
+            print(f"Warning: course {course_code} not found.")
+            continue
+
+        course_id = course[0]
+
+        cursor.execute(
+            """
+            INSERT INTO exam_info (
+                course_id,
+                exam_format,
+                written_exam,
+                oral_exam,
+                project,
+                exemptions,
+                mandatory_attendance,
+                notes,
+                last_updated
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                course_id,
+                info.get("exam_format"),
+                int(info.get("written_exam", False)),
+                int(info.get("oral_exam", False)),
+                int(info.get("project", False)),
+                int(info.get("exemptions", False)),
+                int(info.get("mandatory_attendance", False)),
+                info.get("notes"),
+                info.get("last_updated"),
+            ),
+        )
 
     connection.commit()
     connection.close()

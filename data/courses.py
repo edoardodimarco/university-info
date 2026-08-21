@@ -2,7 +2,7 @@ COURSES = [
     # Primo anno - comune
     {
         "code": "10629103",
-        "name": "Fondamenti di matematica",
+        "name": "FONDAMENTI DI MATEMATICA",
         "cfu": 9,
         "year": 1,
         "semester": 1,
@@ -12,7 +12,7 @@ COURSES = [
     },
     {
         "code": "10626837",
-        "name": "Elementi di calcolo delle probabilita' e statistica",
+        "name": "ELEMENTI DI CALCOLO DELLE PROBABILITA' E STATISTICA",
         "cfu": 6,
         "year": 1,
         "semester": 1,
@@ -22,7 +22,7 @@ COURSES = [
     },
     {
         "code": "10626838",
-        "name": "Introduzione alla programmazione",
+        "name": "INTRODUZIONE ALLA PROGRAMMAZIONE",
         "cfu": 9,
         "year": 1,
         "semester": 1,
@@ -32,7 +32,7 @@ COURSES = [
     },
     {
         "code": "AAF1101",
-        "name": "Lingua inglese",
+        "name": "LINGUA INGLESE",
         "cfu": 3,
         "year": 1,
         "semester": 1,
@@ -42,7 +42,7 @@ COURSES = [
     },
     {
         "code": "10626896",
-        "name": "Complementi di programmazione",
+        "name": "COMPLEMENTI DI PROGRAMMAZIONE",
         "cfu": 9,
         "year": 1,
         "semester": 2,
@@ -52,7 +52,7 @@ COURSES = [
     },
     {
         "code": "10627545",
-        "name": "Fondamenti di algebra e geometria",
+        "name": "FONDAMENTI DI ALGEBRA E GEOMETRIA",
         "cfu": 9,
         "year": 1,
         "semester": 2,
@@ -62,7 +62,7 @@ COURSES = [
     },
     {
         "code": "10631477",
-        "name": "Fisica",
+        "name": "FISICA",
         "cfu": 12,
         "year": 1,
         "semester": 2,
@@ -74,7 +74,7 @@ COURSES = [
     # Secondo anno - comune
     {
         "code": "10629323",
-        "name": "Progettazione del software",
+        "name": "PROGETTAZIONE DEL SOFTWARE",
         "cfu": 9,
         "year": 2,
         "semester": 1,
@@ -84,7 +84,7 @@ COURSES = [
     },
     {
         "code": "10628486",
-        "name": "Programmazione matematica",
+        "name": "PROGRAMMAZIONE MATEMATICA",
         "cfu": 9,
         "year": 2,
         "semester": 1,
@@ -94,7 +94,7 @@ COURSES = [
     },
     {
         "code": "10626898",
-        "name": "Sistemi dinamici",
+        "name": "SISTEMI DINAMICI",
         "cfu": 9,
         "year": 2,
         "semester": 1,
@@ -104,7 +104,7 @@ COURSES = [
     },
     {
         "code": "10627847",
-        "name": "Fondamenti di comunicazioni e internet",
+        "name": "FONDAMENTI DI COMUNICAZIONI E INTERNET",
         "cfu": 9,
         "year": 2,
         "semester": 1,
@@ -114,7 +114,7 @@ COURSES = [
     },
     {
         "code": "10628664",
-        "name": "Sistemi di calcolo",
+        "name": "SISTEMI DI CALCOLO",
         "cfu": 9,
         "year": 2,
         "semester": 2,
@@ -124,7 +124,7 @@ COURSES = [
     },
     {
         "code": "10627574",
-        "name": "Sistemi di controllo",
+        "name": "SISTEMI DI CONTROLLO",
         "cfu": 9,
         "year": 2,
         "semester": 2,
@@ -134,7 +134,7 @@ COURSES = [
     },
     {
         "code": "10629911",
-        "name": "Algoritmi e strutture dati",
+        "name": "ALGORITMI E STRUTTURE DATI",
         "cfu": 9,
         "year": 2,
         "semester": 2,
@@ -146,7 +146,7 @@ COURSES = [
     # Terzo anno - Informatica
     {
         "code": "10627661",
-        "name": "Economia e organizzazione aziendale",
+        "name": "ECONOMIA E ORGANIZZAZIONE AZIENDALE",
         "cfu": 9,
         "year": 3,
         "semester": 1,
@@ -156,7 +156,7 @@ COURSES = [
     },
     {
         "code": "10626635",
-        "name": "Sistemi operativi e reti di calcolatori",
+        "name": "SISTEMI OPERATIVI E RETI DI CALCOLATORI",
         "cfu": 9,
         "year": 3,
         "semester": 1,
@@ -166,7 +166,7 @@ COURSES = [
     },
     {
         "code": "10629910",
-        "name": "Fondamenti teorici dell'informatica",
+        "name": "FONDAMENTI TEORICI DELL'INFORMATICA",
         "cfu": 9,
         "year": 3,
         "semester": 1,
@@ -176,7 +176,7 @@ COURSES = [
     },
     {
         "code": "10629170",
-        "name": "Elettronica",
+        "name": "ELETTRONICA",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -186,7 +186,7 @@ COURSES = [
     },
     {
         "code": "AAF1001",
-        "name": "Prova finale",
+        "name": "PROVA FINALE",
         "cfu": 3,
         "year": 3,
         "semester": 2,
@@ -198,7 +198,7 @@ COURSES = [
     # Terzo anno - Automatica
     {
         "code": "10626152",
-        "name": "Modellistica e simulazione",
+        "name": "MODELLISTICA E SIMULAZIONE",
         "cfu": 9,
         "year": 3,
         "semester": 1,
@@ -208,7 +208,7 @@ COURSES = [
     },
     {
         "code": "10628590",
-        "name": "Automazione",
+        "name": "AUTOMAZIONE",
         "cfu": 9,
         "year": 3,
         "semester": 1,
@@ -218,7 +218,7 @@ COURSES = [
     },
     {
         "code": "AAF1522",
-        "name": "Laboratorio di automatica",
+        "name": "LABORATORIO DI AUTOMATICA",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -230,7 +230,7 @@ COURSES = [
     # Esami a scelta - Informatica
     {
         "code": "10627561",
-        "name": "Architetture dei calcolatori",
+        "name": "ARCHITETTURE DEI CALCOLATORI",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -240,7 +240,7 @@ COURSES = [
     },
     {
         "code": "10629039",
-        "name": "Fondamenti di intelligenza artificiale",
+        "name": "FONDAMENTI DI INTELLIGENZA ARTIFICIALE",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -250,7 +250,7 @@ COURSES = [
     },
     {
         "code": "10628768",
-        "name": "Sicurezza",
+        "name": "SICUREZZA",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -260,7 +260,7 @@ COURSES = [
     },
     {
         "code": "10628769",
-        "name": "Complementi di sistemi operativi",
+        "name": "COMPLEMENTI DI SISTEMI OPERATIVI",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -270,7 +270,7 @@ COURSES = [
     },
     {
         "code": "10626035",
-        "name": "Basi di dati",
+        "name": "BASI DI DATI",
         "cfu": 6,
         "year": 3,
         "semester": 1,
@@ -280,7 +280,7 @@ COURSES = [
     },
     {
         "code": "10627360",
-        "name": "Tecnologie e sistemi web",
+        "name": "TECNOLOGIE E SISTEMI WEB",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -290,7 +290,7 @@ COURSES = [
     },
     {
         "code": "10628219",
-        "name": "Informatica teorica",
+        "name": "INFORMATICA TEORICA",
         "cfu": 6,
         "year": 3,
         "semester": 1,
@@ -300,7 +300,7 @@ COURSES = [
     },
     {
         "code": "10631522",
-        "name": "Sistemi operativi",
+        "name": "SISTEMI OPERATIVI",
         "cfu": 6,
         "year": 3,
         "semester": 1,
@@ -312,7 +312,7 @@ COURSES = [
     # Esami a scelta - Automatica
     {
         "code": "10627194",
-        "name": "Applicazioni dell'automatica",
+        "name": "APPLICAZIONI DELL'AUTOMATICA",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -322,7 +322,7 @@ COURSES = [
     },
     {
         "code": "10627935",
-        "name": "Calcolo numerico",
+        "name": "CALCOLO NUMERICO",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -334,7 +334,7 @@ COURSES = [
     # Attività di laboratorio a scelta
     {
         "code": "AAF1044",
-        "name": "Tirocinio",
+        "name": "TIROCINIO",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -344,7 +344,7 @@ COURSES = [
     },
     {
         "code": "AAF2270",
-        "name": "Laboratorio di ingegneria informatica",
+        "name": "LABORATORIO DI INGEGNERIA INFORMATICA",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -356,7 +356,7 @@ COURSES = [
     # Presente nella lista docenti ma non nel catalogo del corso di studi
     {
         "code": "10607113",
-        "name": "Tecnologie per l'elaborazione dei dati giuridici",
+        "name": "TECNOLOGIE PER L'ELABORAZIONE DEI DATI GIURIDICI",
         "cfu": 6,
         "year": 3,
         "semester": 2,
@@ -365,3 +365,4 @@ COURSES = [
         "type": "external",
     },
 ]
+

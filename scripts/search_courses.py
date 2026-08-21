@@ -17,8 +17,18 @@ def search_courses(search_term):
             c.year,
             c.semester,
             c.ssd,
-            c.language
+            c.language,
+            ei.exam_format,
+            ei.written_exam,
+            ei.oral_exam,
+            ei.project,
+            ei.exemptions,
+            ei.mandatory_attendance,
+            ei.notes,
+            ei.last_updated
         FROM courses c
+        LEFT JOIN exam_info ei
+            ON c.id = ei.course_id
         WHERE c.name LIKE ?
         ORDER BY c.year, c.semester, c.name
     """, (f"%{search_term}%",))
@@ -79,12 +89,22 @@ def search_professor(search_term):
             c.year,
             c.semester,
             c.ssd,
-            c.language
+            c.language,
+            ei.exam_format,
+            ei.written_exam,
+            ei.oral_exam,
+            ei.project,
+            ei.exemptions,
+            ei.mandatory_attendance,
+            ei.notes,
+            ei.last_updated
         FROM courses c
         JOIN course_professors cp
             ON c.id = cp.course_id
         JOIN professors p
             ON cp.professor_id = p.id
+        LEFT JOIN exam_info ei
+            ON c.id = ei.course_id
         WHERE p.name LIKE ?
         ORDER BY c.year, c.semester, c.name
     """, (f"%{search_term}%",))
@@ -133,6 +153,30 @@ def get_tracks(course_id):
 
     return tracks
 
+def get_exam_info(course_id):
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT
+            exam_format,
+            written_exam,
+            oral_exam,
+            project,
+            exemptions,
+            mandatory_attendance,
+            notes,
+            last_updated
+        FROM exam_info
+        WHERE course_id = ?
+    """, (course_id,))
+
+    exam_info = cursor.fetchone()
+
+    connection.close()
+
+    return exam_info
+
 def display_courses(courses):
     if not courses:
         print("Nessun insegnamento trovato.")
@@ -147,11 +191,20 @@ def display_courses(courses):
             year,
             semester,
             ssd,
-            language
+            language,
+            exam_format,
+            written_exam,
+            oral_exam,
+            project,
+            exemptions,
+            mandatory_attendance,
+            notes,
+            last_updated
         ) = course
 
         professors = get_professors(course_id)
         tracks = get_tracks(course_id)
+        exam_info = get_exam_info(course_id)
 
         print()
         print(f"{name}")
@@ -171,6 +224,40 @@ def display_courses(courses):
             print(f"Docenti: {', '.join(professors)}")
         else:
             print("Docenti: nessun docente inserito")
+
+        if exam_info:
+            (
+                exam_format,
+                written_exam,
+                oral_exam,
+                project,
+                exemptions,
+                mandatory_attendance,
+                notes,
+                last_updated
+            ) = exam_info
+
+            print("\nModalità d'esame:")
+
+            if exam_format:
+                print(f"Formato: {exam_format}")
+
+            print(f"Scritto: {'Sì' if written_exam else 'No'}")
+            print(f"Orale: {'Sì' if oral_exam else 'No'}")
+            print(f"Progetto: {'Sì' if project else 'No'}")
+            print(f"Esoneri: {'Sì' if exemptions else 'No'}")
+            print(
+                f"Frequenza obbligatoria: "
+                f"{'Sì' if mandatory_attendance else 'No'}"
+            )
+
+            if notes:
+                print(f"Note: {notes}")
+
+            if last_updated:
+                print(f"Ultimo aggiornamento: {last_updated}")
+        else:
+            print("\nModalità d'esame: informazioni non disponibili")
 
 def display_optional_courses(courses, title):
     if not courses:
